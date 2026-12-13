@@ -113,12 +113,23 @@ test("categorías, historial y visor", async ({ page }) => {
   await page.keyboard.press("ArrowRight");
   await expect(page.locator("#lightbox-wa-btn")).toHaveAttribute(
     "href",
-    /arreglo-lila/,
+    /gerberas-en-caja/,
   );
   await page.keyboard.press("Escape");
   await expect(trigger).toBeFocused();
   await page.goto("/?producto=combo-panda");
   await expect(page.locator("#lightbox-title")).toContainText("panda");
+});
+test("portada: abrir un ramo desde otro filtro y volver", async ({ page }) => {
+  await page.goto("/?categoria=cajas");
+  const bouquet = page.locator('[data-preview="bouquet-blanco-rosa"]');
+  await bouquet.click();
+  await expect(page.locator("#lightbox-title")).toHaveText(
+    "Bouquet blanco y rosa",
+  );
+  await page.keyboard.press("Escape");
+  await expect(bouquet).toBeFocused();
+  await expect(page.locator(".galeria-filtro.active")).toHaveText("Cajas");
 });
 test("sin JavaScript", async ({ browser, baseURL }) => {
   const page = await browser.newPage({

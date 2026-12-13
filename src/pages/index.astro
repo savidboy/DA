@@ -7,13 +7,17 @@ import { filters, catalog, product } from "../data/catalog";
 import { faq } from "../data/home";
 import { wa, payments, florist } from "../data/business";
 import "../styles/home.css";
+const cover = [
+  product("bouquet-naranja-morado"),
+  product("bouquet-blanco-rosa"),
+];
 ---
 
 <Layout
   title="Floristería en Medellín | Arreglos a domicilio · Dulce Aroma"
   description="Ramos de rosas, peonías y cajas florales armados a mano en Medellín. Combos con peluche o chocolates y entrega a domicilio el mismo día. Pide por WhatsApp."
   faq={faq}
-  hero={product("arreglo-colorido")}
+  hero={cover[0]}
 >
   <!-- PORTADA -->
   <section aria-labelledby="hero-title" class="hero">
@@ -25,8 +29,8 @@ import "../styles/home.css";
           <em>en Medellín.</em>
         </h1>
         <p class="lead">
-          Ramos, cajas y detalles preparados por encargo. Elige uno de nuestros
-          arreglos o cuéntanos qué tienes en mente.
+          Preparamos ramos y cajas por encargo. Elige las flores, los colores y
+          el día de entrega.
         </p>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="/#catalogo">
@@ -45,9 +49,16 @@ import "../styles/home.css";
         </div>
       </div>
 
-      <figure class="hero-figure">
-        <Photo product={product("arreglo-colorido")} hero />
-      </figure>
+      <div class="hero-pair">
+        {cover.map((p, i) => (
+          <a href={`/?producto=${p.slug}#catalogo`} data-preview={p.slug}>
+            <Photo product={p} hero={i === 0} small={i === 1} />
+            <span>
+              {p.nombre} <span aria-hidden="true">↗</span>
+            </span>
+          </a>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -55,7 +66,9 @@ import "../styles/home.css";
   <section class="catalogo" id="catalogo">
     <div class="wrap">
       <div class="section-head">
-        <h2>Catálogo de arreglos</h2>
+        <h2>
+          Catálogo de <em>arreglos</em>
+        </h2>
         <p>
           Elige un arreglo y consulta su precio por WhatsApp. Podemos cambiar
           los colores o el tamaño.
@@ -92,20 +105,15 @@ import "../styles/home.css";
   <!-- OCASIONES -->
   <section class="ocasiones" id="ocasiones">
     <div class="wrap">
-      <div class="section-head">
-        <h2>Ocasiones</h2>
-        <p>
-          Para cada ocasión preparamos algo distinto. Elige una y mira las
-          ideas.
-        </p>
-      </div>
-
       <div class="ocasiones-layout">
         <figure class="ocasion-foto">
           <Photo product={product("arreglo-tropical")} id="ocasion-img" />
         </figure>
 
         <div class="ocasion-list">
+          <h2>
+            Flores <em>para…</em>
+          </h2>
           <a
             class="ocasion-row"
             data-alt={product("arreglo-tropical").alt}

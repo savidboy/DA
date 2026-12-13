@@ -30,7 +30,13 @@
 
 /* --- héroe --- */
 .lp-hero {
-  padding: 46px 0 82px;
+  padding: 36px 0 54px;
+  background: var(--blush);
+}
+.lp-breadcrumb.wrap {
+  max-width: none;
+  padding-inline: max(var(--pad), calc((100% - var(--wrap)) / 2 + var(--pad)));
+  background: var(--blush);
 }
 
 .lp-hero .wrap {
@@ -41,6 +47,7 @@
 }
 
 .lp-hero h1 {
+  color: var(--green);
   margin-top: 0;
   font-size: clamp(2.35rem, 4.6vw, 3.9rem);
   line-height: 1.01;
@@ -56,12 +63,26 @@
 
 .lp-hero .hero-ctas {
   margin-top: 30px;
+  gap: 20px;
+}
+.lp-hero .btn-ghost {
+  border: 0;
+  padding-inline: 0;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.lp-hero .btn-ghost:hover {
+  background: transparent;
+  color: var(--wine);
 }
 .lp-hero .hero-note {
   margin-top: 18px;
 }
 
 .lp-hero figure {
+  width: 100%;
+  max-width: 430px;
+  justify-self: center;
   position: relative;
   margin: 0;
   padding: 0;
@@ -179,9 +200,14 @@
   display: flex;
   gap: 9px;
   padding-top: 12px;
-  color: var(--muted);
-  font-size: 0.76rem;
-  line-height: 1.5;
+  color: var(--green);
+  font: 600 clamp(1.18rem, 1.72vw, 1.48rem)/1.25 var(--serif);
+}
+.lp-galeria .grid a {
+  text-decoration: none;
+}
+.lp-galeria .grid a:hover figcaption {
+  color: var(--wine);
 }
 
 /* --- preguntas frecuentes --- */
@@ -312,11 +338,10 @@
     gap: 36px;
   }
   .lp-hero figure {
-    order: -1;
-    max-width: 600px;
+    max-width: 460px;
   }
   .lp-hero figure img {
-    aspect-ratio: 4/3;
+    aspect-ratio: 4/5;
   }
   .lp-content,
   .lp-galeria,
@@ -329,6 +354,15 @@
 }
 
 @media (max-width: 560px) {
+  .lp-hero .btn {
+    font-size: 0.74rem;
+  }
+  .lp-hero .btn-primary {
+    padding-inline: 12px;
+  }
+  .lp-hero .hero-ctas {
+    gap: 14px;
+  }
   .lp-hero h1 {
     font-size: clamp(2.2rem, 10vw, 2.9rem);
   }
@@ -336,7 +370,6 @@
     gap: 18px;
   }
   .lp-card figcaption {
-    font-size: 0.72rem;
     gap: 7px;
   }
   .lp-relacionadas ul {

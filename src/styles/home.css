@@ -2,35 +2,38 @@
 
 /* --- portada --- */
 .hero {
-  background: var(--paper);
-  overflow: hidden;
+  background: var(--blush);
+  padding: clamp(32px, 4vw, 64px) 0;
 }
 
 .hero .wrap {
   display: grid;
-  grid-template-columns: minmax(0, 42%) minmax(0, 58%);
-  align-items: stretch;
-  max-width: none;
-  padding: 0;
-  min-height: min(660px, calc(100vh - 130px));
+  grid-template-columns: 46% 52%;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .hero-copy {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 72px 48px 72px
-    max(var(--pad), calc((100vw - var(--wrap)) / 2 + var(--pad)));
+  color: var(--green);
+}
+.hero h1 {
+  font-size: min(5.4vw, 4.2rem);
+  letter-spacing: -0.035em;
+  line-height: 1;
 }
 
 .hero h1 em {
   font-style: italic;
   font-weight: 500;
   color: var(--wine);
+  font-size: 1.21em;
 }
 
 .hero .lead {
-  max-width: 42ch;
+  max-width: 37ch;
   margin-top: 24px;
   color: var(--muted);
   font-size: 1.03rem;
@@ -68,44 +71,92 @@
   transform: translate(2px, -2px);
 }
 
-.hero-figure {
-  position: relative;
-  margin: 0;
-  overflow: hidden;
-  background: var(--blush);
+.hero-pair {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: clamp(12px, 1.6vw, 24px);
+  align-items: end;
 }
-
-.hero-figure img {
-  position: absolute;
-  inset: 0;
+.hero-pair a {
+  text-decoration: none;
+  color: var(--green);
+}
+.hero-pair a:last-child {
+  margin-bottom: 16%;
+}
+.hero-pair img {
   width: 100%;
-  height: 100%;
+  aspect-ratio: 3/4;
   object-fit: cover;
-  object-position: center;
+}
+.hero-pair a > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  font: italic 600 1.12rem/1.15 var(--serif);
+  padding-top: 10px;
+}
+.hero-pair a:hover > span {
+  color: var(--wine);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.hero-pair span span {
+  font: normal 0.92rem var(--sans);
 }
 
-@media (max-width: 940px) {
+@media (max-width: 800px) {
   .hero .wrap {
     grid-template-columns: 1fr;
-    min-height: 0;
+    max-width: 580px;
+    gap: 30px;
   }
-  .hero-copy {
-    padding: 44px var(--pad) 38px;
+  .hero h1 {
+    font-size: min(11.2vw, 3.9rem);
   }
-  .hero-figure {
-    aspect-ratio: 4/3;
+  .hero .lead {
+    margin-top: 16px;
+    font-size: 0.96rem;
+  }
+  .hero .hero-ctas {
+    margin-top: 21px;
   }
 }
 
 @media (max-width: 640px) {
-  .hero h1 {
-    font-size: clamp(2.5rem, 11vw, 3.3rem);
+  .hero-pair a > span {
+    font-size: clamp(0.92rem, 4vw, 1.1rem);
+  }
+  .hero-pair a:last-child {
+    margin-bottom: 0;
+  }
+  .hero-pair {
+    grid-template-columns: 1.26fr 1fr;
+  }
+  .hero-pair a:first-child img {
+    aspect-ratio: 4/5;
+  }
+  .hero-wa {
+    font-size: 0.82rem;
+  }
+  .hero .btn {
+    padding-inline: 14px;
+    letter-spacing: 0.04em;
   }
   .hero .hero-ctas {
-    gap: 18px;
+    gap: 14px;
   }
 }
 
+@media (max-width: 340px) {
+  .hero .btn {
+    padding-inline: 10px;
+    font-size: 0.75rem;
+  }
+  .hero .hero-ctas {
+    gap: 9px;
+  }
+}
 /* --- encabezados de sección --- */
 .section-head {
   max-width: 640px;
@@ -120,7 +171,27 @@
 
 /* --- catálogo --- */
 .catalogo {
-  padding: 100px 0;
+  padding: 64px 0 88px;
+}
+.catalogo .section-head {
+  max-width: none;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+}
+.catalogo .section-head p {
+  margin: 0;
+  max-width: 43ch;
+  font-size: 0.91rem;
+}
+.catalogo h2,
+.ocasion-list h2 {
+  font-size: clamp(2.55rem, 4.25vw, 3.8rem);
+}
+.catalogo em {
+  color: var(--wine);
+  font-weight: 500;
 }
 
 .galeria-filtros:not(.ready) {
@@ -130,7 +201,7 @@
   display: flex;
   align-items: stretch;
   gap: 26px;
-  margin-top: 38px;
+  margin-top: 26px;
   padding-bottom: 0;
   border-bottom: 1px solid var(--line);
   overflow-x: auto;
@@ -215,7 +286,8 @@
 .galeria-card strong {
   display: block;
   font-family: var(--serif);
-  font-size: 1.16rem;
+  font-size: clamp(1.18rem, 1.72vw, 1.48rem);
+  text-wrap: balance;
   font-weight: 600;
   line-height: 1.25;
   color: var(--ink);
@@ -225,10 +297,11 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-top: 6px;
+  margin-top: 4px;
+  min-height: 32px;
   padding-bottom: 2px;
   border-bottom: 1px solid transparent;
-  color: var(--green-deep);
+  color: var(--wine);
   font-size: 0.83rem;
   font-weight: 500;
   text-decoration: none;
@@ -256,7 +329,13 @@
 
 @media (max-width: 800px) {
   .catalogo {
-    padding: 72px 0;
+    padding: 40px 0 54px;
+  }
+  .catalogo .section-head {
+    display: block;
+  }
+  .catalogo .section-head p {
+    margin-top: 10px;
   }
   .galeria-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -448,16 +527,16 @@
 
 /* --- ocasiones --- */
 .ocasiones {
-  padding: 100px 0;
-  background: var(--blush);
+  padding: 72px 0;
+  background: var(--green);
+  color: var(--paper);
 }
 
 .ocasiones-layout {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  align-items: start;
+  align-items: center;
   gap: clamp(40px, 6vw, 88px);
-  margin-top: 48px;
 }
 
 .ocasion-foto {
@@ -478,8 +557,13 @@
   opacity: 0;
 }
 
-.ocasion-list {
-  border-top: 1px solid var(--line-strong);
+.ocasion-list h2 {
+  padding-bottom: 30px;
+  border-bottom: 1px solid var(--line-light);
+}
+.ocasion-list em {
+  color: var(--blush);
+  font-weight: 500;
 }
 
 .ocasion-row {
@@ -488,8 +572,8 @@
   justify-content: space-between;
   gap: 20px;
   padding: 22px 6px;
-  border-bottom: 1px solid var(--line);
-  color: var(--ink);
+  border-bottom: 1px solid var(--line-light);
+  color: var(--paper);
   text-decoration: none;
   transition:
     padding-left 0.25s var(--ease),
@@ -505,10 +589,10 @@
 
 .ocasion-arrow {
   flex: none;
-  color: var(--wine-deep);
+  color: var(--blush);
   font-size: 1.15rem;
   line-height: 1;
-  opacity: 0;
+  opacity: 0.75;
   transform: translate(-5px, 5px);
   transition:
     opacity 0.25s ease,
@@ -518,7 +602,8 @@
 .ocasion-row:hover,
 .ocasion-row:focus-visible {
   padding-left: 14px;
-  color: var(--green-deep);
+  color: var(--blush);
+  outline-color: var(--blush);
 }
 .ocasion-row:hover .ocasion-arrow,
 .ocasion-row:focus-visible .ocasion-arrow {
@@ -535,15 +620,17 @@
 
 @media (max-width: 940px) {
   .ocasiones {
-    padding: 76px 0;
+    padding: 42px 0;
   }
   .ocasiones-layout {
     grid-template-columns: 1fr;
     gap: 30px;
-    margin-top: 36px;
   }
   .ocasion-foto {
     aspect-ratio: 16/10;
+  }
+  .ocasion-row {
+    padding: 16px 0;
   }
 }
 

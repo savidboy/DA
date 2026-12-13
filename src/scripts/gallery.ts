@@ -9,6 +9,16 @@ const photo = modal.querySelector("img")!;
 const closeButton = modal.querySelector<HTMLButtonElement>("#lightbox-close")!;
 let current: HTMLElement | undefined;
 let trigger: HTMLAnchorElement | null = null;
+document
+  .querySelectorAll<HTMLAnchorElement>("[data-preview]")
+  .forEach((link) => {
+    link.onclick = (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      trigger = link;
+      change("producto", link.dataset.preview);
+    };
+  });
 let visible = cards;
 function update() {
   const params = new URLSearchParams(location.search);
@@ -56,6 +66,7 @@ function change(key: string, value?: string, replace = false) {
   if (value) url.searchParams.set(key, value);
   else url.searchParams.delete(key);
   if (key === "categoria") url.searchParams.delete("producto");
+  if (trigger?.dataset.preview) url.searchParams.delete("categoria");
   if (replace) history.replaceState(history.state, "", url);
   else history.pushState({ viewer: key === "producto" }, "", url);
   update();
