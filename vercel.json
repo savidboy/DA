@@ -1,0 +1,12 @@
+{
+  "redirects": [
+    { "source": "/img/logo.webp", "destination": "/assets/img/branding/logo.webp", "permanent": true },
+    { "source": "/img/portada.webp", "destination": "/assets/img/hero/portada.webp", "permanent": true },
+    { "source": "/img/ramos/:file*", "destination": "/assets/img/products/:file*", "permanent": true },
+    { "source": "/img/cajas/:file*", "destination": "/assets/img/products/:file*", "permanent": true },
+    { "source": "/img/cumpleanos/:file*", "destination": "/assets/img/products/:file*", "permanent": true },
+    { "source": "/img/aniversario/:file*", "destination": "/assets/img/products/:file*", "permanent": true },
+    { "source": "/img/desayunos/:file*", "destination": "/assets/img/products/:file*", "permanent": true },
+    { "source": "/img/novias/:file*", "destination": "/assets/img/products/:file*", "permanent": true }
+  ]
+}

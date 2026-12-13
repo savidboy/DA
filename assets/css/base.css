@@ -1,0 +1,124 @@
+/* Base: tokens, reset y tipografía. Dulce Aroma — sistema editorial. */
+:root{
+  --paper:#FAF8F4;
+  --paper-2:#F3E8E5;
+  --surface:#FFFDFC;
+  --ink:#302722;
+  --muted:#655A4F;
+  --green:#243B30;
+  --green-deep:#1A2C23;
+  --olive:#737E68;
+  --olive-deep:#5D6852;
+  --wine:#7D4449;
+  --wine-deep:#5E3439;
+  --wine-soft:#C69494;
+  --blush:#F3E8E5;
+  --line:rgba(48,39,34,.16);
+  --line-strong:rgba(48,39,34,.34);
+  --line-light:rgba(250,248,244,.24);
+  --serif:"Cormorant Garamond","Georgia",serif;
+  --sans:"DM Sans","Helvetica Neue",Arial,sans-serif;
+  --wrap:1240px;
+  --pad:clamp(20px,4vw,44px);
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+
+*,*::before,*::after{box-sizing:border-box;}
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:96px;
+  overflow-x:clip;
+  scrollbar-color:var(--green) var(--paper);
+}
+
+::-webkit-scrollbar{width:10px;}
+::-webkit-scrollbar-track{background:var(--paper);}
+::-webkit-scrollbar-thumb{background:var(--green);border:3px solid var(--paper);border-radius:6px;}
+
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16.5px;
+  font-weight:400;
+  line-height:1.65;
+  overflow-x:clip;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+body.modal-open{overflow:hidden;}
+
+::selection{
+  background:var(--green);
+  color:var(--paper);
+}
+
+img{max-width:100%;height:auto;display:block;}
+a{color:inherit;}
+button{font:inherit;}
+p{margin:0;}
+
+h1,h2,h3{
+  font-family:var(--serif);
+  font-weight:600;
+  letter-spacing:-.01em;
+  margin:0;
+  text-wrap:balance;
+}
+
+h1{
+  font-size:clamp(2.9rem,4.4vw,4.35rem);
+  line-height:1.02;
+}
+
+h2{
+  font-size:clamp(2rem,3.2vw,2.75rem);
+  line-height:1.05;
+}
+
+h3{
+  font-size:1.3rem;
+  line-height:1.25;
+}
+
+:focus-visible{
+  outline:2px solid var(--green-deep);
+  outline-offset:3px;
+}
+
+.skip-link{
+  position:absolute;
+  left:16px;
+  top:-120px;
+  z-index:200;
+  background:var(--green);
+  color:var(--paper);
+  padding:12px 20px;
+  text-decoration:none;
+  font-size:.86rem;
+  font-weight:500;
+  transition:top .2s ease;
+}
+
+.skip-link:focus{top:0;}
+
+.wrap{
+  width:100%;
+  max-width:var(--wrap);
+  margin:0 auto;
+  padding:0 var(--pad);
+}
+
+
+/* --- movimiento reducido --- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+}
