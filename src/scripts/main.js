@@ -6,9 +6,13 @@
   const menu = document.getElementById("nav-menu");
   if (!toggle || !menu) return;
 
+  toggle.classList.add("ready");
   function setOpen(open) {
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
-    toggle.setAttribute("aria-label", open ? "Cerrar menú de navegación" : "Abrir menú de navegación");
+    toggle.setAttribute(
+      "aria-label",
+      open ? "Cerrar menú de navegación" : "Abrir menú de navegación",
+    );
     menu.classList.toggle("open", open);
   }
 
@@ -17,6 +21,10 @@
   });
   menu.addEventListener("click", (e) => {
     if (e.target.closest("a")) setOpen(false);
+  });
+  menu.addEventListener("focusout", (event) => {
+    if (!menu.contains(event.relatedTarget) && event.relatedTarget !== toggle)
+      setOpen(false);
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
@@ -37,16 +45,12 @@
   const rows = document.querySelectorAll(".ocasion-row[data-img]");
   let timer = null;
 
-  rows.forEach((row) => {
-    const pre = new Image();
-    pre.src = row.dataset.img;
-  });
-
   function show(row) {
     if (img.getAttribute("src") === row.dataset.img) return;
     if (timer) clearTimeout(timer);
     img.classList.add("is-fading");
     timer = setTimeout(() => {
+      img.removeAttribute("srcset");
       img.src = row.dataset.img;
       img.alt = row.dataset.alt || "";
       img.classList.remove("is-fading");

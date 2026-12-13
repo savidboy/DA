@@ -1,0 +1,59 @@
+---
+import Photo from "./Photo.astro";
+import { tags, filters, type Product } from "../data/catalog";
+import { wa } from "../data/business";
+interface Props {
+  product: Product;
+  landing?: boolean;
+}
+const { product: p, landing } = Astro.props;
+const href = wa(
+  `Hola, me interesa «${p.nombre}» (ref. ${p.id}). ¿Me confirman el precio y la disponibilidad para entrega?`,
+);
+---
+
+{landing ? (
+  <a href={href} target="_blank" rel="noopener">
+    <figure class="lp-card">
+      <Photo product={p} small />
+      <figcaption>{p.nombre} ↗</figcaption>
+    </figure>
+  </a>
+) : (
+  <figure
+    class="galeria-card"
+    data-tags={tags(p).join(" ")}
+    data-slug={p.slug}
+    data-category={filters[p.categorias[0]]}
+    data-description={p.descripcion}
+  >
+    <a
+      class="galeria-img-wrap"
+      href={p.imagen}
+      aria-label={`Ampliar ${p.nombre}`}
+    >
+      <Photo product={p} small />
+    </a>
+    <figcaption>
+      <strong>{p.nombre}</strong>
+      {p.precio != null && (
+        <span>
+          {p.precio.toLocaleString("es-CO", {
+            style: "currency",
+            currency: "COP",
+            maximumFractionDigits: 0,
+          })}
+        </span>
+      )}
+      <a
+        class="card-cta"
+        href={href}
+        target="_blank"
+        rel="noopener"
+        aria-label={`Consultar por WhatsApp: ${p.nombre}`}
+      >
+        Consultar por WhatsApp <span aria-hidden="true">↗</span>
+      </a>
+    </figcaption>
+  </figure>
+)}

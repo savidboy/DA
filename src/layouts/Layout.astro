@@ -1,0 +1,135 @@
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import HomeMeta from "../components/HomeMeta.astro";
+import { domain, florist } from "../data/business";
+import type { Product } from "../data/catalog";
+import "@fontsource-variable/dm-sans/wght.css";
+import "@fontsource-variable/cormorant-garamond/wght.css";
+import "@fontsource-variable/cormorant-garamond/wght-italic.css";
+import "../styles/base.css";
+import "../styles/components.css";
+interface Props {
+  title: string;
+  description: string;
+  hero?: Product;
+  faq?: { q: string; a: string }[];
+  page?: { slug: string; heading: string; service: string };
+  missing?: boolean;
+}
+const { title, description, hero, faq, page, missing } = Astro.props;
+const url = domain + "/" + (page ? page.slug + ".html" : "");
+const provider = {
+  "@id": florist["@id"],
+  "@type": "Florist",
+  name: florist.name,
+  telephone: florist.telephone,
+  url: florist.url,
+};
+const schemas = page
+  ? [
+      {
+        "@type": "Service",
+        serviceType: page.service,
+        url,
+        areaServed: florist.areaServed,
+        provider,
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          ["Inicio", florist.url],
+          ["Ocasiones", florist.url + "#ocasiones"],
+          [page.heading, url],
+        ].map(([name, item], i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name,
+          item,
+        })),
+      },
+    ]
+  : [
+      florist,
+      {
+        "@type": "WebSite",
+        "@id": url + "#website",
+        name: florist.name,
+        url,
+        inLanguage: "es-CO",
+        publisher: provider,
+      },
+    ];
+const questions = {
+  "@type": "FAQPage",
+  mainEntity: faq?.map(({ q, a }) => ({
+    "@type": "Question",
+    name: q,
+    acceptedAnswer: { "@type": "Answer", text: a },
+  })),
+};
+---
+
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta
+      name="robots"
+      content={
+        missing
+          ? "noindex"
+          : "index, follow, max-image-preview:large, max-snippet:-1"
+      }
+    />
+    <meta name="theme-color" content="#243B30" />
+    <link rel="icon" href="/thumb/logo-64.webp" />
+    <link rel="apple-touch-icon" href="/assets/img/branding/logo.webp" />
+    {!missing && hero && (
+      <>
+        {!page && <HomeMeta />}
+        <link rel="canonical" href={url} />
+        <link rel="alternate" hreflang="es-CO" href={url} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={url} />
+        <meta property="og:site_name" content={florist.name} />
+        <meta property="og:type" content={page ? "article" : "website"} />
+        <meta property="og:locale" content="es_CO" />
+        <meta property="og:image" content={domain + hero.imagen} />
+        <meta property="og:image:alt" content={hero.alt} />
+        <meta property="og:image:type" content="image/webp" />
+        <meta property="og:image:width" content={String(hero.ancho)} />
+        <meta property="og:image:height" content={String(hero.alto)} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={domain + hero.imagen} />
+        <meta name="twitter:image:alt" content={hero.alt} />
+        {[...schemas, questions].map((schema) => (
+          <script
+            is:inline
+            type="application/ld+json"
+            set:html={JSON.stringify({
+              "@context": "https://schema.org",
+              ...schema,
+            }).replaceAll("<", "\\u003c")}
+          />
+        ))}
+      </>
+    )}
+  </head>
+  <body>
+    <Header />
+    <main id="contenido">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import "../scripts/main.js";
+    </script>
+  </body>
+</html>

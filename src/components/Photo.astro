@@ -1,0 +1,33 @@
+---
+import type { Product } from "../data/catalog";
+interface Props {
+  product: Product;
+  hero?: boolean;
+  small?: boolean;
+  id?: string;
+}
+const { product: p, hero, small, id } = Astro.props;
+const srcset = [
+  ...[400, 640]
+    .filter((w) => w < p.ancho)
+    .map((w) => `/thumb/${w}-${p.imagen.split("/").pop()} ${w}w`),
+  `${p.imagen} ${p.ancho}w`,
+].join(", ");
+---
+
+<img
+  {id}
+  src={p.imagen}
+  {srcset}
+  sizes={
+    small
+      ? "(max-width:800px) 46vw, (max-width:1100px) 30vw, 320px"
+      : "(max-width:940px) 100vw, 60vw"
+  }
+  alt={p.alt}
+  width={p.ancho}
+  height={p.alto}
+  loading={hero ? "eager" : "lazy"}
+  fetchpriority={hero ? "high" : undefined}
+  decoding="async"
+/>

@@ -1,0 +1,340 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Card from "../components/Card.astro";
+import Photo from "../components/Photo.astro";
+import FAQ from "../components/FAQ.astro";
+import { filters, catalog, product } from "../data/catalog";
+import { faq } from "../data/home";
+import { wa, payments, florist } from "../data/business";
+import "../styles/home.css";
+---
+
+<Layout
+  title="Floristería en Medellín | Arreglos a domicilio · Dulce Aroma"
+  description="Ramos de rosas, peonías y cajas florales armados a mano en Medellín. Combos con peluche o chocolates y entrega a domicilio el mismo día. Pide por WhatsApp."
+  faq={faq}
+  hero={product("arreglo-colorido")}
+>
+  <!-- PORTADA -->
+  <section aria-labelledby="hero-title" class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <h1 id="hero-title">
+          Flores a domicilio
+          <br />
+          <em>en Medellín.</em>
+        </h1>
+        <p class="lead">
+          Ramos, cajas y detalles preparados por encargo. Elige uno de nuestros
+          arreglos o cuéntanos qué tienes en mente.
+        </p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="/#catalogo">
+            Ver arreglos
+          </a>
+          <a
+            class="hero-wa"
+            href={wa(
+              "Hola, quisiera consultar por un arreglo floral para pedir a domicilio en Medellín.",
+            )}
+            rel="noopener"
+            target="_blank"
+          >
+            Pedir por WhatsApp <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <figure class="hero-figure">
+        <Photo product={product("arreglo-colorido")} hero />
+      </figure>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO -->
+  <section class="catalogo" id="catalogo">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Catálogo de arreglos</h2>
+        <p>
+          Elige un arreglo y consulta su precio por WhatsApp. Podemos cambiar
+          los colores o el tamaño.
+        </p>
+      </div>
+
+      <div aria-label="Filtrar arreglos" class="galeria-filtros" role="group">
+        {Object.entries(filters).map(([key, label]) => (
+          <Fragment>
+            {key === "cumpleanos" && (
+              <span class="filtro-sep" aria-hidden="true"></span>
+            )}
+            <button
+              class="galeria-filtro"
+              data-filter={key}
+              aria-pressed={key === "todos"}
+            >
+              {label}
+            </button>
+          </Fragment>
+        ))}
+      </div>
+      <div class="galeria-grid" id="galeria-grid">
+        {catalog.map((p) => (
+          <Card product={p} />
+        ))}
+      </div>
+      <p class="galeria-empty" id="galeria-empty">
+        No hay arreglos en esta categoría.
+      </p>
+    </div>
+  </section>
+
+  <!-- OCASIONES -->
+  <section class="ocasiones" id="ocasiones">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Ocasiones</h2>
+        <p>
+          Para cada ocasión preparamos algo distinto. Elige una y mira las
+          ideas.
+        </p>
+      </div>
+
+      <div class="ocasiones-layout">
+        <figure class="ocasion-foto">
+          <Photo product={product("arreglo-tropical")} id="ocasion-img" />
+        </figure>
+
+        <div class="ocasion-list">
+          <a
+            class="ocasion-row"
+            data-alt={product("arreglo-tropical").alt}
+            data-img={product("arreglo-tropical").imagen}
+            href="flores-para-cumpleanos-medellin.html"
+          >
+            <span class="ocasion-name">Cumpleaños</span>
+            <span class="ocasion-arrow" aria-hidden="true">
+              ↗
+            </span>
+          </a>
+          <a
+            class="ocasion-row"
+            data-alt={product("combo-corazon").alt}
+            data-img={product("combo-corazon").imagen}
+            href="flores-para-aniversario-medellin.html"
+          >
+            <span class="ocasion-name">Aniversarios</span>
+            <span class="ocasion-arrow" aria-hidden="true">
+              ↗
+            </span>
+          </a>
+          <a
+            class="ocasion-row"
+            data-alt={product("ramo-cascada").alt}
+            data-img={product("ramo-cascada").imagen}
+            href="ramos-de-novia-medellin.html"
+          >
+            <span class="ocasion-name">Novias y bodas</span>
+            <span class="ocasion-arrow" aria-hidden="true">
+              ↗
+            </span>
+          </a>
+          <a
+            class="ocasion-row"
+            data-alt={product("desayuno-sorpresa").alt}
+            data-img={product("desayuno-sorpresa").imagen}
+            href="desayunos-sorpresa-medellin.html"
+          >
+            <span class="ocasion-name">Desayunos sorpresa</span>
+            <span class="ocasion-arrow" aria-hidden="true">
+              ↗
+            </span>
+          </a>
+          <a
+            class="ocasion-row"
+            data-alt={product("arreglo-colorido").alt}
+            data-img={product("arreglo-colorido").imagen}
+            href={wa(
+              "Hola, quisiera información sobre un arreglo floral para nacimiento.",
+            )}
+            rel="noopener"
+            target="_blank"
+          >
+            <span class="ocasion-name">Nacimientos</span>
+            <span class="ocasion-arrow" aria-hidden="true">
+              ↗
+            </span>
+          </a>
+          <a
+            class="ocasion-row"
+            data-alt={product("bouquet-blanco-rosa").alt}
+            data-img={product("bouquet-blanco-rosa").imagen}
+            href="flores-para-condolencias-medellin.html"
+          >
+            <span class="ocasion-name">Condolencias</span>
+            <span class="ocasion-arrow" aria-hidden="true">
+              ↗
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOSOTROS -->
+  <section class="about" id="nosotros">
+    <div class="wrap about-grid">
+      <div class="about-copy">
+        <h2>Sobre Dulce Aroma</h2>
+        <p>
+          Somos Dulce Aroma, una floristería de Medellín. Preparamos cada
+          arreglo por encargo, teniendo en cuenta las flores que te gustan, los
+          colores y el presupuesto que tienes en mente.
+        </p>
+        <p>
+          Puedes elegir un diseño del catálogo o enviarnos una referencia por
+          WhatsApp.
+        </p>
+        <a class="link-arrow" href="/#catalogo">
+          Ver el catálogo{" "}
+          <svg
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            viewBox="0 0 24 24"
+          >
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </a>
+      </div>
+      <figure class="about-figure">
+        <Photo product={product("ramo-orquideas-rosas")} />
+      </figure>
+    </div>
+  </section>
+
+  <!-- PEDIDOS -->
+  <section class="pasos" id="pasos">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Cómo hacer tu pedido</h2>
+        <p>
+          Elige un arreglo o envíanos una referencia. Por WhatsApp confirmamos
+          el diseño, el valor y la fecha de entrega.
+        </p>
+      </div>
+      <div class="pedidos-grid">
+        <div class="pedido-block">
+          <h3>Tu pedido</h3>
+          <p>
+            Cuéntanos para cuándo lo necesitas, qué presupuesto tienes y si
+            quieres cambiar algún color. Te respondemos con opciones.
+          </p>
+        </div>
+        <div class="pedido-block">
+          <h3>Entregas</h3>
+          <p>
+            Medellín y el Valle de Aburrá:{" "}
+            {florist.areaServed.map((a) => a.name.split(",")[0]).join(", ")}.
+            Coordinamos la hora contigo.
+          </p>
+        </div>
+        <div class="pedido-block">
+          <h3>Medios de pago</h3>
+          <p>
+            {payments.join(", ")}. Te compartimos los datos al confirmar tu
+            pedido.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="wrap faq-inner">
+      <div class="section-head">
+        <h2>Preguntas frecuentes</h2>
+        <p>
+          Si tu duda no está aquí, escríbenos por WhatsApp y te respondemos.
+        </p>
+      </div>
+      <FAQ items={faq} />
+    </div>
+  </section>
+
+  <div
+    aria-hidden="true"
+    aria-label="Vista ampliada del arreglo"
+    aria-modal="true"
+    class="lightbox-modal"
+    id="lightbox-modal"
+    role="dialog"
+  >
+    <div class="lightbox-content">
+      <button
+        aria-label="Cerrar vista ampliada"
+        class="lightbox-close"
+        id="lightbox-close"
+        type="button"
+      >
+        <span aria-hidden="true">&times;</span>
+      </button>
+      <button
+        aria-label="Arreglo anterior"
+        class="lightbox-nav lightbox-prev"
+        id="lightbox-prev"
+        type="button"
+      >
+        <span aria-hidden="true">&#8249;</span>
+      </button>
+      <button
+        aria-label="Arreglo siguiente"
+        class="lightbox-nav lightbox-next"
+        id="lightbox-next"
+        type="button"
+      >
+        <span aria-hidden="true">&#8250;</span>
+      </button>
+      <div class="lightbox-img-wrap">
+        <img alt="Arreglo ampliado" decoding="async" id="lightbox-img" />
+      </div>
+      <div class="lightbox-body">
+        <div>
+          <p class="lightbox-cat" id="lightbox-cat">
+            Ramos
+          </p>
+          <h2 class="lightbox-title" id="lightbox-title">
+            Nombre del arreglo
+          </h2>
+          <p class="lightbox-note">
+            Puedes pedirlo tal cual o cambiar colores y tamaño. Te confirmamos
+            el precio y la disponibilidad por WhatsApp.
+          </p>
+        </div>
+        <a
+          class="btn btn-primary"
+          href="#"
+          id="lightbox-wa-btn"
+          rel="noopener"
+          target="_blank"
+        >
+          Pedir este arreglo
+          <svg
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            viewBox="0 0 24 24"
+          >
+            <path d="M7 17L17 7M9 7h8v8" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</Layout>
+<script>
+  import "../scripts/gallery";
+</script>

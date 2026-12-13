@@ -1,0 +1,21 @@
+---
+import { florist } from "../data/business";
+const { footer = false } = Astro.props;
+const size = footer ? 64 : 52;
+---
+
+<a class="brand" href="/">
+  <img
+    alt=""
+    class="brand-logo"
+    height={size}
+    width={size}
+    loading={footer ? "lazy" : "eager"}
+    src="/thumb/logo-64.webp"
+    srcset="/thumb/logo-128.webp 2x"
+  />
+  <span class="brand-text">
+    <strong>{florist.name.replace(" Floristería", "")}</strong>
+    <span>Floristería · Medellín</span>
+  </span>
+</a>

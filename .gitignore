@@ -6,3 +6,8 @@ Thumbs.db
 node_modules/
 *.log
 _mobile-preview.html
+dist/
+.astro/
+public/thumb/
+test-results/
+playwright-report/

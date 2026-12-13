@@ -1,0 +1,537 @@
+/* Componentes compartidos: botones, cabecera, pie y WhatsApp flotante. */
+
+/* --- botones: planos y sobrios --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 47px;
+  padding: 12px 24px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: none;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.81rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.22s ease,
+    color 0.22s ease,
+    border-color 0.22s ease,
+    transform 0.22s var(--ease);
+}
+
+.btn svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  transition: transform 0.22s var(--ease);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+.btn:hover svg {
+  transform: translateX(3px);
+}
+
+.btn-primary {
+  background: var(--green);
+  color: var(--paper);
+  border-color: var(--green);
+}
+
+.btn-primary:hover {
+  background: var(--green-deep);
+  border-color: var(--green-deep);
+  color: var(--paper);
+}
+
+.btn-ghost {
+  border-color: var(--green-deep);
+  color: var(--green-deep);
+  background: transparent;
+}
+
+.btn-ghost:hover {
+  background: var(--blush);
+  color: var(--green-deep);
+}
+
+.btn-light {
+  background: var(--paper);
+  color: var(--green-deep);
+  border-color: var(--paper);
+}
+
+.btn-light:hover {
+  background: var(--wine-soft);
+  border-color: var(--wine-soft);
+  color: var(--ink);
+}
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--line-strong);
+  color: var(--green-deep);
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.link-arrow svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.22s var(--ease);
+}
+
+.link-arrow:hover {
+  color: var(--wine-deep);
+  border-color: var(--wine-deep);
+}
+.link-arrow:hover svg {
+  transform: translateX(3px);
+}
+
+.hero-ctas {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  flex-wrap: wrap;
+}
+
+.hero-note {
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+/* --- cabecera --- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header nav.wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 26px;
+  min-height: 76px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  color: var(--ink);
+  text-decoration: none;
+  flex: none;
+}
+
+.brand-logo {
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  flex: none;
+}
+
+.brand-text {
+  display: block;
+}
+
+.brand-text strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.42rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+
+.brand-text span {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.4vw, 32px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-block;
+  padding: 6px 0;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--green-deep);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s var(--ease);
+}
+
+.nav-link:hover {
+  color: var(--green-deep);
+}
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+.nav-menu .menu-wa {
+  display: none;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+
+.btn-header {
+  min-height: 42px;
+  padding: 10px 18px;
+  font-size: 0.74rem;
+}
+
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.nav-toggle svg {
+  width: 21px;
+  height: 21px;
+}
+.nav-toggle .icon-close {
+  display: none;
+}
+.nav-toggle[aria-expanded="true"] .icon-open {
+  display: none;
+}
+.nav-toggle[aria-expanded="true"] .icon-close {
+  display: block;
+}
+
+@media (max-width: 940px) {
+  .nav-toggle.ready {
+    display: inline-flex;
+  }
+  .nav-actions {
+    display: none;
+  }
+  .nav-toggle:not(.ready) + .nav-menu {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 0;
+  }
+  .nav-toggle:not(.ready) + .nav-menu .nav-link {
+    padding: 6px 0;
+  }
+  .site-header:has(.nav-toggle:not(.ready)) {
+    position: static;
+  }
+  nav:has(.nav-toggle:not(.ready)) {
+    flex-wrap: wrap;
+    height: auto;
+  }
+
+  .nav-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 6px var(--pad) 16px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .nav-menu.open {
+    display: flex;
+    max-height: calc(100dvh - 80px);
+    overflow-y: auto;
+  }
+  .nav-menu li {
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-menu li:last-child {
+    border-bottom: 0;
+  }
+
+  .nav-link {
+    display: block;
+    padding: 14px 0;
+    font-size: 1rem;
+  }
+  .nav-link::after {
+    display: none;
+  }
+
+  .nav-menu .menu-wa {
+    display: block;
+  }
+
+  .nav-menu .menu-wa a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 0;
+    color: var(--green-deep);
+    font-size: 0.84rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header nav.wrap {
+    gap: 8px;
+  }
+  .nav-toggle {
+    flex: none;
+  }
+  .brand-logo {
+    width: 46px;
+    height: 46px;
+  }
+  .brand-text strong {
+    font-size: 1.28rem;
+  }
+}
+
+/* --- pie de página --- */
+.site-footer {
+  padding: 72px 0 28px;
+  background: var(--green-deep);
+  color: var(--paper);
+}
+
+.site-footer .brand {
+  color: var(--paper);
+}
+.site-footer .brand-text strong {
+  color: var(--paper);
+}
+.site-footer .brand-text span {
+  color: rgba(250, 248, 244, 0.62);
+}
+.site-footer .brand-logo {
+  border-color: rgba(250, 248, 244, 0.3);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 0.75fr 0.85fr 1.1fr;
+  gap: clamp(30px, 5vw, 64px);
+}
+
+.foot-brand p {
+  max-width: 32ch;
+  margin-top: 20px;
+  color: rgba(250, 248, 244, 0.75);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.foot-brand .foot-meta {
+  margin-top: 14px;
+  color: rgba(250, 248, 244, 0.55);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.foot-title {
+  margin-bottom: 16px;
+  color: var(--wine-soft);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.footer-grid ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.footer-grid li {
+  color: rgba(250, 248, 244, 0.75);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.footer-grid a {
+  color: var(--paper);
+  font-size: 0.88rem;
+  text-decoration: none;
+  text-underline-offset: 4px;
+  transition: color 0.2s ease;
+}
+
+.footer-grid a:hover {
+  color: var(--wine-soft);
+  text-decoration: underline;
+}
+
+.foot-big {
+  margin: 64px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(3.2rem, 9vw, 7.5rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  color: rgba(250, 248, 244, 0.55);
+  white-space: nowrap;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px 28px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line-light);
+  color: rgba(250, 248, 244, 0.62);
+  font-size: 0.74rem;
+}
+
+@media (max-width: 940px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .foot-brand {
+    grid-column: 1/-1;
+  }
+}
+
+@media (max-width: 560px) {
+  .site-footer {
+    padding-top: 56px;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .footer-bottom {
+    margin-top: 40px;
+  }
+}
+
+/* --- botón flotante de WhatsApp (discreto, sin mensaje) --- */
+.whatsapp-float {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 90;
+  display: flex;
+  text-decoration: none;
+}
+
+.whatsapp-float-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  background: var(--green);
+  color: var(--paper);
+  border-radius: 50%;
+  transition:
+    background-color 0.22s ease,
+    transform 0.22s var(--ease);
+}
+
+.whatsapp-float:hover .whatsapp-float-btn {
+  background: var(--green-deep);
+  transform: translateY(-2px);
+}
+
+.whatsapp-float-btn svg {
+  width: 25px;
+  height: 25px;
+  fill: currentColor;
+}
+
+@media (max-width: 640px) {
+  .whatsapp-float {
+    right: 14px;
+    bottom: 14px;
+  }
+  .whatsapp-float-btn {
+    width: 47px;
+    height: 47px;
+  }
+}
+
+/* --- compatibilidad con páginas secundarias --- */
+.announce,
+.floral-rule {
+  display: none;
+}

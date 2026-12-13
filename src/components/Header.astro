@@ -1,0 +1,96 @@
+---
+import { wa, displayPhone } from "../data/business";
+import Brand from "./Brand.astro";
+---
+
+<a class="skip-link" href="#contenido">
+  Saltar al contenido
+</a>
+
+<header class="site-header">
+  <nav aria-label="Navegación principal" class="wrap">
+    <Brand />
+
+    <button
+      aria-controls="nav-menu"
+      aria-expanded="false"
+      aria-label="Abrir menú de navegación"
+      class="nav-toggle"
+      id="nav-toggle"
+      type="button"
+    >
+      <svg
+        aria-hidden="true"
+        class="icon-open"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        viewBox="0 0 24 24"
+      >
+        <line x1="3" x2="21" y1="6" y2="6"></line>
+        <line x1="3" x2="21" y1="12" y2="12"></line>
+        <line x1="3" x2="21" y1="18" y2="18"></line>
+      </svg>
+      <svg
+        aria-hidden="true"
+        class="icon-close"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        viewBox="0 0 24 24"
+      >
+        <line x1="18" x2="6" y1="6" y2="18"></line>
+        <line x1="6" x2="18" y1="6" y2="18"></line>
+      </svg>
+    </button>
+    <ul class="nav-menu" id="nav-menu">
+      <li>
+        <a class="nav-link" href="/#catalogo">
+          Catálogo
+        </a>
+      </li>
+      <li>
+        <a class="nav-link" href="/#ocasiones">
+          Ocasiones
+        </a>
+      </li>
+      <li>
+        <a class="nav-link" href="/#nosotros">
+          Nosotros
+        </a>
+      </li>
+      <li>
+        <a class="nav-link" href="/#pasos">
+          Cómo pedir
+        </a>
+      </li>
+      <li class="menu-wa">
+        <a href={wa()} rel="noopener" target="_blank">
+          WhatsApp · {displayPhone}
+        </a>
+      </li>
+    </ul>
+
+    <div class="nav-actions">
+      <a
+        class="btn btn-primary btn-header"
+        href={wa(
+          "Hola, vi su página web de Dulce Aroma y quisiera consultar por un arreglo floral.",
+        )}
+        rel="noopener"
+        target="_blank"
+      >
+        WhatsApp
+        <svg
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          viewBox="0 0 24 24"
+        >
+          <path d="M7 17L17 7M9 7h8v8" />
+        </svg>
+      </a>
+    </div>
+  </nav>
+</header>

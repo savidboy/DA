@@ -1,0 +1,137 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { pages } from "../data/pages";
+import { product, catalog, tags } from "../data/catalog";
+import { wa } from "../data/business";
+import Photo from "../components/Photo.astro";
+import Card from "../components/Card.astro";
+import FAQ from "../components/FAQ.astro";
+import "../styles/landing.css";
+export function getStaticPaths() {
+  return pages.map((page) => ({
+    params: { slug: page.slug },
+    props: { page },
+  }));
+}
+const { page } = Astro.props;
+const hero = product(page.hero);
+const ideas = catalog.filter(
+  (p) =>
+    page.ideas.includes(p.id) || tags(p).some((tag) => tag === page.filter),
+);
+const href = wa(page.message);
+---
+
+<Layout
+  {page}
+  {hero}
+  title={page.title}
+  description={page.description}
+  faq={page.faq}
+>
+  <nav aria-label="Ruta de navegación" class="wrap lp-breadcrumb">
+    <a href="/">Inicio</a>
+    <span aria-hidden="true">›</span>
+    <a href="/#ocasiones">Ocasiones</a>
+    <span aria-hidden="true">›</span>
+    <span aria-current="page">{page.heading}</span>
+  </nav>
+  <section class="lp-hero">
+    <div class="wrap">
+      <div>
+        <h1>{page.heading}</h1>
+        <p class="lead">{page.lead}</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" {href} rel="noopener" target="_blank">
+            Pedir por WhatsApp ↗
+          </a>
+          <a class="btn btn-ghost" href={`/?categoria=${page.filter}#catalogo`}>
+            Ver galería
+          </a>
+        </div>
+        <p class="hero-note">Consulta la disponibilidad para hoy.</p>
+      </div>
+      <figure>
+        <Photo product={hero} hero />
+      </figure>
+    </div>
+  </section>
+  <section class="lp-content">
+    <div class="wrap">
+      {page.intro.map((block, i) => (
+        <div class="lp-block">
+          {i ? <h3>{block.title}</h3> : <h2>{block.title}</h2>}
+          {block.paragraphs.map((p) => (
+            <p>{p}</p>
+          ))}
+        </div>
+      ))}
+    </div>
+  </section>
+  {ideas.length > 0 && (
+    <section class="lp-galeria">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Ideas para tu pedido</h2>
+          <p>
+            Elige una referencia para consultar por WhatsApp. Podemos adaptar
+            los colores y el tamaño.
+          </p>
+        </div>
+        <div class="grid">
+          {ideas.map((p) => (
+            <Card product={p} landing />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+  <section class="lp-content">
+    <div class="wrap">
+      {page.details.map((block) => (
+        <div class="lp-block">
+          <h2>{block.title}</h2>
+          {block.paragraphs.map((p) => (
+            <p>{p}</p>
+          ))}
+          {block.items.length > 0 && (
+            <ul>
+              {block.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="lp-faq">
+    <div class="wrap">
+      <h2>Preguntas frecuentes</h2>
+      <FAQ items={page.faq} />
+    </div>
+  </section>
+  <section class="lp-relacionadas">
+    <div class="wrap">
+      <h2>También te puede interesar</h2>
+      <ul>
+        {page.related.map((link) => (
+          <li>
+            <a href={link.href}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <section class="lp-cta-sec">
+    <div class="wrap">
+      <div class="lp-cta">
+        <h2>¿Te ayudamos a elegirlo?</h2>
+        <p>{page.cta}</p>
+        <a class="btn btn-primary" {href} target="_blank" rel="noopener">
+          Pedir por WhatsApp ↗
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

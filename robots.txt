@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://dulcearomamedellin.vercel.app/sitemap.xml

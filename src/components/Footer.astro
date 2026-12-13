@@ -1,0 +1,95 @@
+---
+import { wa, displayPhone, phone, facebook, payments } from "../data/business";
+import Brand from "./Brand.astro";
+import { pages } from "../data/pages";
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="foot-brand">
+        <Brand footer />
+        <p>
+          Ramos, cajas y detalles florales por encargo, con entrega a domicilio
+          en Medellín.
+        </p>
+        <p class="foot-meta">Medellín, Colombia</p>
+      </div>
+
+      <div>
+        <p class="foot-title">Explorar</p>
+        <ul>
+          <li>
+            <a href="/#catalogo">Catálogo</a>
+          </li>
+          <li>
+            <a href="/#ocasiones">Ocasiones</a>
+          </li>
+          <li>
+            <a href="/#nosotros">Nosotros</a>
+          </li>
+          <li>
+            <a href="/#pasos">Cómo pedir</a>
+          </li>
+          <li>
+            <a href="/#faq">Preguntas frecuentes</a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="foot-title">Ocasiones</p>
+        <ul>
+          {pages.map(({slug,service}) => (
+            <li><a href={`/${slug}.html`}>{service}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <p class="foot-title">Contacto</p>
+        <ul>
+          <li>
+            <a href={wa()} rel="noopener" target="_blank">
+              WhatsApp · {displayPhone}
+            </a>
+          </li>
+          <li>
+            <a href={`tel:+${phone}`}>{displayPhone}</a>
+          </li>
+          <li>
+            <a href={facebook} rel="noopener" target="_blank">
+              Facebook
+            </a>
+          </li>
+          <li>Pagos: {payments.join(" · ")}</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="foot-big" aria-hidden="true">
+      Dulce Aroma
+    </p>
+
+    <div class="footer-bottom">
+      <span>© 2026 Dulce Aroma Floristería</span>
+      <span>Medellín, Antioquia</span>
+      <span>Pedidos por WhatsApp</span>
+    </div>
+  </div>
+</footer>
+<a
+  aria-label="Escribir por WhatsApp a Dulce Aroma"
+  class="whatsapp-float"
+  href={wa(
+    "Hola, vi su página web de Dulce Aroma y quisiera consultar por un arreglo floral.",
+  )}
+  rel="noopener"
+  target="_blank"
+>
+  <span class="whatsapp-float-btn">
+    <svg aria-hidden="true" viewBox="0 0 24 24">
+      <path d="M20.5 3.5A11.7 11.7 0 0 0 12 0C5.6 0 .5 5.1.5 11.4c0 2 .5 4 1.5 5.7L0 24l7.1-1.9a11.9 11.9 0 0 0 4.9 1.1h0c6.4 0 11.5-5.1 11.5-11.4 0-3-1.2-5.9-3.4-8.3zM12 21.3c-1.5 0-3-.4-4.3-1.2l-.3-.2-4.2 1.1 1.1-4-.2-.3a9.3 9.3 0 0 1-1.4-4.9C2.7 6.3 6.8 2.3 12 2.3c2.5 0 4.9 1 6.7 2.8a9.2 9.2 0 0 1 2.8 6.4c0 5.4-4.1 9.8-9.5 9.8zm5.3-7.3c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.9 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"></path>
+    </svg>
+  </span>
+</a>
